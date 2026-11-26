@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Informatika: Word &amp; Excel</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark;--bd:#3b3b3b;--mut:#9b9b9b;--ease:cubic-bezier(.2,.8,.2,1)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth;background:#000}
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#ececec;font:14.5px/1.7 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:#000}
+#mx{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.6}
+.app{position:relative;z-index:1}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(0,0,0,.7);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd)}
+nav .wrap{display:flex;align-items:center;gap:8px;height:56px}
+.nv,.chip{font:inherit;color:#bdbdbd;background:transparent;border:1px solid var(--bd);padding:7px 14px;border-radius:8px;cursor:pointer;transition:all .3s var(--ease);white-space:nowrap}
+.nv:hover,.chip:hover{border-color:#fff;color:#fff;transform:translateY(-2px)}
+.nv.on,.chip.on{background:#fff;color:#000;border-color:#fff;font-weight:700}
+.nv:focus-visible,.chip:focus-visible,.go:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#st{margin-left:auto;color:var(--mut);font-size:13px}
+#st b{color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:18px 18px 6px;max-width:880px;margin:0 auto}
+
+.chip{flex:1 1 auto;text-align:center;font-size:13px;white-space:normal}
+main{padding:10px 0 90px}
+.view{display:none}
+.view.show{display:block;animation:in .5s var(--ease) both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+h2{font-size:1.5rem;margin:22px 0 4px;letter-spacing:-.02em}
+h2::before{content:"$ ";color:var(--mut)}
+.sub{color:var(--mut);margin:0 0 18px}
+.card{background:rgba(0,0,0,.78);backdrop-filter:blur(6px);border:1px solid var(--bd);border-radius:12px;padding:18px 20px;margin-bottom:14px;transition:border-color .3s,transform .3s var(--ease),box-shadow .3s;animation:in .5s var(--ease) both;animation-delay:calc(var(--i,0)*60ms)}
+.card:hover{border-color:#fff;transform:translateY(-2px);box-shadow:0 0 0 1px #fff3,0 12px 30px #0009}
+.no{color:var(--mut);font-size:12px}
+.card h4{margin:2px 0 6px;font-size:1rem;color:#fff}
+.card p{margin:0;color:#c9c9c9}
+code{background:#1c1c1c;border:1px solid #333;color:#fff;padding:1px 6px;border-radius:5px;font-size:.9em}
+.tg{color:var(--mut);font-size:12px;margin-left:8px}
+.q .t{margin:6px 0 12px;color:#fff;font-weight:500}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1px solid var(--bd);border-radius:8px;margin-bottom:7px;cursor:pointer;transition:all .25s var(--ease);font-size:14px}
+.q label:hover{border-color:#fff;padding-left:16px}
+.q input{margin-top:5px;accent-color:#fff}
+.lt{color:var(--mut);margin-right:4px}
+.q label.ok .lt{color:#000}
+.q label.ok{background:#fff;color:#000;border-color:#fff;font-weight:700}
+.q label.no{border-style:dashed;color:#777;text-decoration:line-through}
+.go{font:inherit;font-weight:700;background:#fff;color:#000;border:1px solid #fff;padding:8px 16px;border-radius:8px;cursor:pointer;margin-top:4px;transition:all .3s var(--ease)}
+.go:hover:not(:disabled){box-shadow:0 0 18px #fff6;transform:translateY(-2px)}
+.go:disabled{background:transparent;color:#666;border-color:#333;cursor:not-allowed}
+.fb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+.fb.open{grid-template-rows:1fr}
+.fb>div{overflow:hidden}
+.fb p{margin:12px 0 0;padding:12px 14px;border:1px solid #fff;border-radius:8px;font-size:13.5px}
+.fb.bad p{border-style:dashed;border-color:#888}
+#sp{position:fixed;inset:0;z-index:15;pointer-events:none}
+.sp{position:absolute;left:0;top:0;pointer-events:auto;font:inherit;font-size:12px;color:#ddd;background:rgba(0,0,0,.6);border:1px solid #333;opacity:.55;border-radius:99px;padding:4px 10px;cursor:pointer;white-space:nowrap;animation:bob 3s ease-in-out infinite;transition:border-color .3s,box-shadow .3s}
+.sp:hover{border-color:#fff;opacity:1;box-shadow:0 0 16px #fff5}
+@keyframes bob{50%{margin-top:-6px}}
+#bb{position:fixed;z-index:25;background:#000;border:1px solid #fff;border-radius:12px;padding:12px 14px;font-size:13px;box-shadow:0 0 30px #fff3;animation:in .3s var(--ease) both}
+#bb[hidden]{display:none}
+.srch{width:100%;margin:0 0 4px;padding:11px 14px;background:rgba(0,0,0,.8);color:#fff;border:1px solid var(--bd);border-radius:10px;font:inherit;transition:border-color .3s}
+.srch:focus{border-color:#fff;outline:none}
+.sx{display:block;margin:6px 0 8px;padding:8px 10px;overflow-x:auto;white-space:pre}
+nav .wrap{overflow-x:auto;scrollbar-width:none}
+.nv{flex:none}
+#st{white-space:nowrap}
+#bb b{color:var(--mut);font-size:12px}
+#bb p{margin:4px 0 0;min-height:1.7em}
+@media (max-width:520px){#st{font-size:11px}.nv{padding:7px 10px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="mx" aria-hidden="true"></canvas>
+<div class="app">
+<nav><div class="wrap"><button class="nv on" data-v="p">pembahasan</button><button class="nv" data-v="l">latsol</button><button class="nv" data-v="r">rumus</button><button class="nv on" id="bt" aria-pressed="true" title="tampilkan/sembunyikan karakter">bot</button><span id="st"></span></div></nav>
+<main>
+<section class="view show" id="p"><div class="chips" id="ch"></div><div class="wrap" id="pc"></div></section>
+<section class="view" id="l"><div class="wrap" id="lc"></div></section>
+<section class="view" id="r"><div class="wrap"><h2>rumus</h2><p class="sub" id="rn"></p><p class="sub">Pemisah argumen: tulis koma (,) atau titik koma (;) sesuai pengaturan regional Excel di komputermu.</p><input id="rs" class="srch" placeholder="cari rumus, misalnya SUMIF atau teks" aria-label="Cari rumus"><div id="rc"></div></div></section>
+</main></div>
+<script>
+const M=[
+{t:"Table of Contents",ic:"📑",
+s:[["No 1","Styles Heading","Daftar Isi otomatis hanya mengenali judul yang memakai Styles. Beri bab <code>Heading 1</code>, subbab <code>Heading 2</code>, sub-subbab <code>Heading 3</code>, dan seterusnya. Judul yang hanya ditebalkan atau dibesarkan secara manual tidak akan muncul."],
+["No 2","Update Table","Setelah menambah subbab atau saat halaman bergeser, klik kanan Daftar Isi lalu pilih <code>Update Field</code> (atau tekan <code>F9</code>). Pilih <b>Update entire table</b> jika judul dan halaman berubah. Pilih <b>Update page numbers only</b> jika hanya nomor halaman yang bergeser."],
+["No 3","Soft Return vs Paragraph Break","<code>Enter</code> membuat paragraf baru, sehingga judul dua baris terbaca sebagai dua entri. Gunakan <code>Shift+Enter</code> (soft return) agar judul tetap satu paragraf dan hanya menjadi satu entri."],
+["No 4","Custom Table of Contents","Daftar Isi bawaan hanya menampilkan 3 level. Agar Heading 4 muncul, buka <code>References › Table of Contents › Custom Table of Contents</code>, lalu ubah <b>Show levels</b> menjadi 4 atau lebih. Tekan OK dan pilih Yes untuk mengganti daftar lama."]],
+q:[["Pada penyusunan karya tulis, judul bab harus diberi apa agar Daftar Isi otomatis dapat dibuat?",["Huruf tebal dan ukuran 16 pt secara manual","Style Heading 1","Tabel dua kolom","Teks di dalam Text Box"],1,"Daftar Isi otomatis membaca Styles Heading. Format manual tidak dikenali."],
+["Judul bab dua baris terpecah menjadi dua entri di Daftar Isi. Tombol apa yang tepat untuk memisahkan baris?",["Enter","Shift+Enter","Spasi berulang","Tab"],1,"Shift+Enter membuat baris baru tanpa paragraf baru, sehingga judul tetap satu entri."],
+["Heading 4 tidak muncul di Daftar Isi bawaan. Pilih DUA langkah yang tepat.",["Buka Custom Table of Contents","Ubah Show levels menjadi 4 atau lebih","Tebalkan font Heading 4","Hapus semua Heading 3"],[0,1],"Level yang tampil diatur lewat Custom Table of Contents dan kolom Show levels."]]},
+{t:"Object Linking",ic:"🔗",
+s:[["No 5","Penyisipan Objek Tertaut","Salin grafik atau tabel di Excel, lalu di Word pilih <code>Paste › Paste Special › Paste Link</code>. Objek akan ikut berubah saat data Excel berubah. Paste biasa hanya menghasilkan salinan statis."],
+["No 6","Manajemen File Sumber","Tautan menyimpan lokasi (path) file Excel. Jika file dipindah, diganti namanya, atau dokumen dibuka di perangkat lain tanpa file sumber, muncul pesan galat. Simpan Word dan Excel dalam satu folder, dan bawa keduanya. Periksa lewat <code>File › Info › Edit Links to Files</code>."],
+["No 7","Sinkronisasi Data Tertaut","Jika Excel diubah saat Word tertutup, Word menampilkan pertanyaan pembaruan tautan saat dibuka. Pilih <b>Yes</b>. Untuk memperbarui manual, klik kanan objek lalu <code>Update Link</code> atau tekan <code>F9</code>."],
+["No 8","Keep Source Formatting vs Use Destination Styles","<b>Keep Source Formatting</b> mempertahankan tampilan asli Excel (font, warna, garis). <b>Use Destination Styles</b> menyesuaikan tabel dengan gaya dokumen Word. Keduanya tetap tertaut bila memakai opsi Link."]],
+q:[["Grafik Excel di laporan Word harus ikut berubah saat data berubah. Menu yang tepat?",["Ctrl+V biasa","Paste Special › Paste Link","Insert › Screenshot","Save as PDF"],1,"Paste Link menjaga hubungan dengan file sumber."],
+["Dokumen Word dengan objek tertaut menampilkan galat di komputer lain. Penyebab paling mungkin?",["File Word terlalu besar","File Excel sumber tidak ada di lokasi path yang tersimpan","Font tidak terpasang","Printer tidak aktif"],1,"Tautan mencari file di path asli. File tidak ditemukan berarti tautan terputus."],
+["Pilih DUA pernyataan benar tentang opsi Paste Link tabel anggaran.",["Keep Source Formatting mempertahankan gaya Excel","Use Destination Styles mengikuti gaya Word","Keep Source Formatting memutus tautan","Use Destination Styles menghapus data Excel"],[0,1],"Kedua opsi hanya berbeda pada tampilan, bukan pada status tautan."]]},
+{t:"Mail Merge",ic:"✉️",
+s:[["No 9","Alur Kerja Mail Merge","Urutan: <code>Mailings › Start Mail Merge</code> → <code>Select Recipients › Use an Existing List</code> (pilih Excel) → <code>Insert Merge Field</code> → <code>Preview Results</code> → <code>Finish &amp; Merge</code>."],
+["No 10","Struktur Tabel Excel","Baris pertama harus berisi nama kolom (header) tanpa judul tambahan, sel gabungan, atau baris kosong di atasnya. Label F1, F2, F3 muncul jika header tidak terbaca. Perbaiki struktur tabel dan centang <b>First row of data contains column headers</b>."],
+["No 11","Finish &amp; Merge","Satu nama tercetak berulang berarti dokumen dicetak dari template tanpa proses penggabungan. Gunakan <code>Finish &amp; Merge › Print Documents</code> dengan pilihan <b>All</b> agar setiap rekaman data tercetak."],
+["No 12","Dokumen Individual","Jika tiap surat butuh catatan khusus, pilih <code>Finish &amp; Merge › Edit Individual Documents</code>. Word membuat dokumen baru berisi semua surat. Tambahkan catatan per orang, lalu cetak."]],
+q:[["Urutan yang tepat untuk membuat sertifikat massal dari Excel?",["Start Mail Merge → Select Recipients → Insert Merge Field → Preview → Finish &amp; Merge","Finish &amp; Merge → Insert Merge Field → Start Mail Merge","Preview → Start Mail Merge → Select Recipients","Select Recipients → Finish &amp; Merge → Preview"],0,"Dokumen disiapkan, data dihubungkan, field disisipkan, dicek, lalu digabung."],
+["Mail Merge menampilkan kolom F1, F2, F3. Perbaikan yang tepat?",["Pastikan baris 1 Excel adalah header dan centang opsi header","Ganti printer","Perbesar lebar kolom","Simpan sebagai PDF"],0,"Word membaca baris pertama sebagai nama kolom."],
+["Surat pemanggilan orang tua perlu catatan khusus per siswa. Pilih DUA langkah yang tepat.",["Finish &amp; Merge › Edit Individual Documents","Tambahkan catatan pada dokumen hasil lalu cetak","Cetak langsung dari Preview","Hapus data sumber"],[0,1],"Edit Individual Documents menghasilkan dokumen yang bisa disunting per surat."]]},
+{t:"Shortcut Key",ic:"⌨️",
+s:[["No 13","Paste Plain Text","Setelah menyalin dari web, tempel tanpa format dengan <code>Ctrl+Alt+V</code> lalu pilih <b>Unformatted Text</b>, atau lewat opsi <b>Keep Text Only</b> pada Paste Options. Di peramban dan beberapa aplikasi, <code>Ctrl+Shift+V</code> menempel teks polos."],
+["No 14","Perataan Paragraf","<code>Ctrl+L</code> rata kiri, <code>Ctrl+E</code> tengah, <code>Ctrl+R</code> rata kanan, <code>Ctrl+J</code> rata kiri-kanan (Justify). Justify merapikan kedua tepi, cocok untuk tata letak kolom."],
+["No 15","Seleksi Data Besar di Excel","Klik sel awal, lalu <code>Ctrl+Shift+↓</code> memblok sampai baris terakhir data tanpa celah. Tambahkan <code>→</code> untuk ikut memblok kolom ke kanan. <code>Ctrl+A</code> memblok seluruh area data."],
+["No 16","Page Break","Jangan menekan Enter berulang untuk pindah halaman, karena posisi bergeser saat teks berubah. Tekan <code>Ctrl+Enter</code> agar bab baru selalu mulai di halaman baru."],
+["No 17","Clipboard dan Undo","Jika Clipboard tertimpa setelah Cut, tekan <code>Ctrl+Z</code> berulang untuk mengembalikan teks. Office Clipboard (grup Clipboard di tab Home) menyimpan beberapa salinan, dan teks lama dapat dipilih dari sana."]],
+q:[["Perataan paragraf kiri dan kanan (Justify) memakai tombol?",["Ctrl+L","Ctrl+E","Ctrl+J","Ctrl+R"],2,"Ctrl+J adalah Justify."],
+["Judul bab baru bergeser karena Enter berulang. Cara yang tepat?",["Ctrl+Enter","Enter 10 kali","Shift+Enter","Alt+Tab"],0,"Ctrl+Enter menyisipkan Page Break yang tetap."],
+["Cara tercepat memblok ribuan baris data tanpa celah dari sel awal kolom?",["Ctrl+Shift+↓","Ctrl+Home","Ctrl+P","Ctrl+B"],0,"Ctrl+Shift+Panah memblok sampai tepi data berikutnya."]]},
+{t:"Remove Duplicates",ic:"🧹",
+s:[["No 18","Kolom Kunci","Excel menghapus baris jika nilai pada kolom yang dicentang sama. Kolom nomor urut yang unik membuat setiap baris dianggap berbeda, sehingga tidak ada yang terhapus."],
+["No 19","Penghapusan per Kolom Acuan","Jika hanya kolom Kode Barang dicentang, Excel mempertahankan kemunculan pertama tiap kode dan menghapus baris berikutnya. Hitung jumlah kode unik untuk mengetahui sisa baris."],
+["No 20","Kombinasi Kolom","Untuk log kehadiran beberapa tanggal, centang <b>Nama</b> dan <b>Tanggal</b>. Baris dihapus hanya jika keduanya sama, jadi siswa yang sama pada tanggal berbeda tetap tersimpan."],
+["No 21","Sorting Sebelum Remove","Karena yang dipertahankan adalah baris pertama, urutkan tanggal dari terbaru ke terlama dahulu. Dengan begitu catatan terbaru yang dipertahankan."]],
+q:[["Remove Duplicates dijalankan dengan kolom No urut (unik) ikut dicentang. Hasilnya?",["Semua duplikat terhapus","Tidak ada baris terhapus karena tiap baris dianggap unik","Semua data hilang","Kolom No terhapus"],1,"Duplikat dinilai dari gabungan kolom yang dicentang."],
+["Log kehadiran memuat siswa yang sama pada tanggal berbeda. Duplikasi hanya dihapus pada tanggal yang sama. Kolom yang dicentang?",["Nama saja","Nama dan Tanggal","Tanggal saja","No saja"],1,"Gabungan Nama dan Tanggal menentukan duplikat harian."],
+["Log peminjaman terurut lama ke baru, dan catatan terbaru harus dipertahankan. Langkah persiapan?",["Langsung Remove Duplicates","Urutkan tanggal terbaru ke terlama dahulu","Hapus header","Merge cells"],1,"Excel mempertahankan baris pertama, jadi baris terbaru harus di atas."]]},
+{t:"COUNTIF &amp; SUMIF",ic:"🧮",
+s:[["No 22","COUNTIFS","Menghitung dengan banyak syarat: <code>=COUNTIFS(B2:B40,\"X-1\",C2:C40,\"&gt;=75\")</code> menghitung siswa kelas X-1 bernilai minimal 75. Setiap pasangan rentang dan kriteria harus berukuran sama."],
+["No 23","SUMIF","Strukturnya <code>=SUMIF(rentang_kriteria, kriteria, rentang_jumlah)</code>. Contoh: <code>=SUMIF(A2:A50,\"ATK\",C2:C50)</code> menjumlahkan pemasukan kategori ATK."],
+["No 24","Kombinasi","<code>=SUMIF(...)/COUNTIF(...)</code> menghasilkan rata-rata per kategori. Evaluasi hasilnya dengan menghitung jumlah dan banyak data secara manual."],
+["No 25","Referensi Absolut","Saat rumus disalin ke bawah, rentang relatif ikut bergeser dan hasil salah. Kunci dengan <code>$</code>: <code>$A$2:$A$50</code>. Gunakan <code>$A2</code> bila hanya kolom yang dikunci."],
+["No 26","Evaluasi Rumus","Periksa: kriteria teks diberi tanda kutip, operator seperti <code>\"&gt;=75\"</code> ditulis dalam kutip, rentang kriteria dan rentang jumlah sejajar, dan nama fungsi sesuai tujuan (COUNTIF menghitung, SUMIF menjumlah)."]],
+q:[["Menghitung siswa kelas X-1 dengan nilai minimal 75 (kelas di B, nilai di C, baris 2-40)?",["=COUNTIFS(B2:B40,\"X-1\",C2:C40,\"&gt;=75\")","=COUNTIF(B2:C40,\"X-1\")","=SUMIF(B2:B40,\"X-1\",C2:C40)","=COUNT(B2:C40,75)"],0,"Dua syarat berarti COUNTIFS."],
+["Tabel iuran kas: status di B, nominal di C. Pilih DUA rumus yang benar untuk jumlah yang Lunas dan total nominalnya.",["=COUNTIF(B2:B30,\"Lunas\")","=SUMIF(B2:B30,\"Lunas\",C2:C30)","=COUNTIF(B2:B30,Lunas)","=SUMIF(C2:C30,\"Lunas\",B2:B30)"],[0,1],"Teks kriteria wajib berkutip, dan rentang kriteria ditulis lebih dulu pada SUMIF."],
+["Rumus rekap disalin ke bawah dan rentangnya bergeser. Solusi?",["Hapus rumus","Gunakan tanda $, misalnya $A$2:$A$50","Ganti ke COUNT","Merge sel"],1,"Referensi absolut mengunci rentang."]]},
+{t:"Cleansing Data",ic:"✨",
+s:[["No 27","Standardisasi Huruf","Gunakan <code>=LOWER(A2)</code> untuk huruf kecil, <code>=UPPER(A2)</code> untuk kapital, <code>=PROPER(A2)</code> untuk huruf awal kapital. Salin hasil, lalu <b>Paste Values</b> ke kolom asal dan hapus kolom bantu."],
+["No 28","Karakter Non-Numerik","Angka seperti \"Rp 1.500\" terbaca teks sehingga SUM gagal. Tekan <code>Ctrl+H</code>, ganti \"Rp\", titik, dan spasi dengan kosong, lalu ubah format sel ke angka."],
+["No 29","Filter","Pada kolom kategori, buka Filter dan lihat variasi penulisan (misalnya \"Buku\", \"buku \", \"BUKU\"). Pilih semua variasi, ketik satu nilai baku, lalu tekan <code>Ctrl+Enter</code>. <code>TRIM</code> menghapus spasi berlebih."],
+["No 30","Tahapan Lengkap","1) Cadangkan data. 2) Hapus spasi dengan TRIM. 3) Hapus entri ganda. 4) Seragamkan kategori. 5) Validasi dengan COUNTIF. 6) Baru rekapitulasi."]],
+q:[["Alamat surel berhuruf kapital tidak seragam. Fungsi untuk menjadikannya huruf kecil?",["=LOWER(A2)","=UPPER(A2)","=LEN(A2)","=TRIM(A2)"],0,"LOWER mengubah semua huruf menjadi kecil."],
+["SUM gagal karena data memuat \"Rp\" dan titik. Teknik tercepat?",["Find &amp; Replace (Ctrl+H) untuk menghapus simbol","Ketik ulang satu per satu","Ganti font","Merge cells"],0,"Find &amp; Replace menghapus karakter pengganggu sekaligus."],
+["Data formulir daring berisi entri ganda dan kategori tidak seragam. Pilih TIGA langkah yang tepat.",["Hapus entri ganda","Seragamkan penulisan kategori","COUNTIF langsung tanpa pembersihan","Rekap setelah data bersih"],[0,1,3],"Bersihkan dulu, baru rekapitulasi."]]}
+];
+const NEW=[
+[0,`Subbab baru ditambahkan dan nomor halaman bergeser. Opsi pembaruan Daftar Isi yang paling efisien?`,[`Ketik ulang Daftar Isi`,`Klik kanan Daftar Isi › Update Field › Update entire table`,`Hapus lalu salin Daftar Isi lama`,`Ganti semua Heading`],1,`Update entire table memperbarui judul dan nomor halaman sekaligus.`],
+[0,`Tombol keyboard untuk memperbarui field Daftar Isi yang dipilih?`,[`F9`,`F5`,`F12`,`Ctrl+K`],0,`F9 memperbarui field yang sedang dipilih.`],
+[1,`Data Excel sumber berubah saat dokumen Word tertutup. Agar tabel tertaut ikut diperbarui?`,[`Pilih Yes pada pertanyaan pembaruan tautan saat Word dibuka`,`Hapus tabel lalu buat ulang`,`Cetak dokumen`,`Instal ulang Office`],0,`Word menawarkan pembaruan tautan saat dibuka. Pilih Yes, atau klik kanan objek lalu Update Link.`],
+[1,`Opsi Paste Link mana yang menjaga tampilan tabel anggaran sama seperti di Excel?`,[`Keep Source Formatting`,`Use Destination Styles`,`Picture`,`Keep Text Only`],0,`Keep Source Formatting membawa gaya asal Excel.`],
+[2,`Hasil cetak Mail Merge hanya menampilkan satu nama berulang. Kesalahan alurnya?`,[`Mencetak template tanpa Finish &amp; Merge`,`Printer rusak`,`Ukuran kertas salah`,`Font terlalu kecil`],0,`Pencetakan harus lewat Finish &amp; Merge agar tiap rekaman data tercetak.`],
+[2,`Menu untuk memilih file Excel sebagai sumber data Mail Merge?`,[`Select Recipients › Use an Existing List`,`Insert › Table`,`Review › Track Changes`,`View › Macros`],0,`Use an Existing List menghubungkan file Excel ke dokumen.`],
+[3,`Teks disalin dari web dan harus ditempel tanpa format sumber. Caranya?`,[`Ctrl+Alt+V lalu Unformatted Text`,`Ctrl+B`,`Ctrl+Alt+Del`,`Ctrl+U`],0,`Paste Special › Unformatted Text membuang format sumber.`],
+[3,`Teks hasil Cut hilang karena Clipboard tertimpa salinan lain. Pemulihan tercepat?`,[`Ctrl+Z berulang`,`Ketik ulang`,`Tutup tanpa menyimpan`,`Restart komputer`],0,`Undo mengembalikan aksi Cut sehingga teks muncul lagi.`],
+[3,`Pintasan untuk rata tengah (Center)?`,[`Ctrl+E`,`Ctrl+J`,`Ctrl+L`,`Ctrl+R`],0,`Ctrl+E adalah Center. J untuk Justify, L kiri, R kanan.`],
+[4,`Kode BRG01 muncul 3 kali di tabel transaksi. Remove Duplicates pada kolom Kode menyisakan?`,[`Satu baris BRG01 (yang pertama)`,`Tiga baris`,`Nol baris`,`Dua baris`],0,`Hanya kemunculan pertama setiap kode yang dipertahankan.`],
+[4,`Saat duplikat ditemukan, baris mana yang dipertahankan Excel?`,[`Kemunculan pertama`,`Kemunculan terakhir`,`Nilai terbesar`,`Acak`],0,`Karena itu urutan data penting sebelum Remove Duplicates.`],
+[4,`Fitur Remove Duplicates berada pada tab?`,[`Data`,`Home`,`Insert`,`View`],0,`Data › Data Tools › Remove Duplicates.`],
+[5,`Total pemasukan kategori Snack (kategori di kolom A, pemasukan di kolom C, baris 2-60)?`,[`=SUMIF(A2:A60,"Snack",C2:C60)`,`=SUMIF(C2:C60,"Snack",A2:A60)`,`=COUNTIF(C2:C60,"Snack")`,`=SUM("Snack")`],0,`Urutan SUMIF: rentang kriteria, kriteria, rentang jumlah.`],
+[5,`=SUMIF(A2:A9,"Pensil",B2:B9)/COUNTIF(A2:A9,"Pensil") menghasilkan?`,[`Rata-rata nilai kategori Pensil`,`Total nilai Pensil`,`Jumlah baris Pensil`,`Pesan error`],0,`Total dibagi banyak data sama dengan rata-rata.`],
+[5,`Rumus =COUNTIF(A2:A10,"Lunas") disalin ke bawah dan rentang menjadi A3:A11. Perbaikannya?`,[`Tulis $A$2:$A$10`,`Tulis A2:A10 tanpa $`,`Hapus tanda kutip`,`Ganti ke COUNT`],0,`Tanda $ mengunci rentang agar tidak bergeser.`],
+[5,`Fungsi untuk menghitung sel yang memenuhi satu syarat?`,[`COUNTIF`,`SUMIF`,`SUM`,`LEN`],0,`COUNTIF menghitung, SUMIF menjumlah.`],
+[6,`Fungsi untuk menghapus spasi berlebih pada data?`,[`TRIM`,`PROPER`,`LEN`,`UPPER`],0,`TRIM menghapus spasi di awal, akhir, dan ganda.`],
+[6,`Kategori "Buku", "buku " dan "BUKU" menghambat COUNTIF. Langkah dengan Filter?`,[`Filter kolom, pilih semua variasi, lalu ketik nilai baku`,`Hapus kolomnya`,`Urutkan saja`,`Merge cells`],0,`Variasi dikumpulkan lewat Filter lalu diseragamkan.`],
+[6,`Pintasan membuka Find &amp; Replace?`,[`Ctrl+H`,`Ctrl+K`,`Ctrl+G`,`Ctrl+T`],0,`Ctrl+H membuka Replace.`]
+];
+const Q=[];M.forEach((m,i)=>m.q.forEach(q=>Q.push([i,...q])));NEW.forEach(n=>Q.push(n));
+Q.sort((a,b)=>a[0]-b[0]);
+let sd=7,bag=[];const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+Q.forEach(q=>{const o=q[2],n=o.length,idx=[...o.keys()];
+for(let i=n-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}
+if(!Array.isArray(q[3])){if(!bag.length)bag=[0,1,2,3].sort(()=>rnd()-.5);const t=Math.min(bag.pop(),n-1),p=idx.indexOf(q[3]);[idx[p],idx[t]]=[idx[t],idx[p]]}
+q[3]=Array.isArray(q[3])?q[3].map(v=>idx.indexOf(v)).sort():idx.indexOf(q[3]);q[2]=idx.map(i=>o[i])});
+const $=s=>document.querySelector(s);
+const show=id=>{["p","l","r"].forEach(v=>{const e=$("#"+v);e.classList.remove("show");if(v==id){void e.offsetWidth;e.classList.add("show")}});document.querySelectorAll(".nv").forEach(b=>b.classList.toggle("on",b.dataset.v==id));scrollTo(0,0)};
+document.querySelectorAll(".nv").forEach(b=>b.onclick=()=>show(b.dataset.v));
+/* pembahasan */
+$("#ch").innerHTML=M.map((m,i)=>`<button class="chip" data-i="${i}">${m.t}</button>`).join("");
+function mat(i){document.querySelectorAll(".chip").forEach((c,k)=>c.classList.toggle("on",k==i));const m=M[i];
+$("#pc").innerHTML=`<h2>${m.t}</h2><p class="sub">${m.s.length} fokus kajian</p>`+m.s.map((s,k)=>`<div class="card" style="--i:${k}"><span class="no">[${s[0]}]</span><h4>${s[1]}</h4><p>${s[2]}</p></div>`).join("")}
+$("#ch").onclick=e=>{const b=e.target.closest(".chip");if(b)mat(+b.dataset.i)};mat(0);
+/* latsol */
+let last=-1,ans=0,ok=0;
+$("#lc").innerHTML=`<h2>latsol</h2><p class="sub">${Q.length} soal. Pilih jawaban dulu, lalu tombol kunci aktif.</p>`+Q.map((q,k)=>{const mu=Array.isArray(q[3]);let h="";if(q[0]!=last){last=q[0];h=`<p class="sub" style="margin-top:26px"># ${M[q[0]].t}</p>`}
+return h+`<div class="card q" data-k="${k}" style="--i:${k%4}"><span class="no">[soal ${k+1}/${Q.length}]</span>${mu?'<span class="tg">pilih lebih dari satu</span>':""}<div class="t">${q[1]}</div>${q[2].map((o,j)=>`<label><input type="${mu?"checkbox":"radio"}" name="q${k}" value="${j}"><span><b class="lt">${"ABCD"[j]}.</b> ${o}</span></label>`).join("")}<button class="go" disabled>&gt; cek kunci jawaban</button><div class="fb"><div><p></p></div></div></div>`}).join("");
+const stat=()=>$("#st").innerHTML=`dijawab <b>${ans}</b>/${Q.length} benar <b>${ok}</b>`;stat();
+$("#lc").addEventListener("change",e=>{const c=e.target.closest(".q");if(c)c.querySelector(".go").disabled=!c.querySelector("input:checked")});
+$("#lc").addEventListener("click",e=>{const b=e.target.closest(".go");if(!b||b.disabled)return;const c=b.closest(".q"),q=Q[+c.dataset.k],a=[].concat(q[3]);
+const ins=[...c.querySelectorAll("input")],sel=ins.filter(x=>x.checked).map(x=>+x.value);
+const good=sel.length==a.length&&a.every(v=>sel.includes(v));
+ins.forEach((x,j)=>{x.disabled=true;const l=x.parentElement;if(a.includes(j))l.classList.add("ok");else if(sel.includes(j))l.classList.add("no")});
+b.disabled=true;ans++;if(good)ok++;stat();
+const f=c.querySelector(".fb");f.classList.toggle("bad",!good);f.querySelector("p").innerHTML=(good?"[ BENAR ] ":"[ SALAH ] ")+q[4];
+requestAnimationFrame(()=>f.classList.add("open"))});
+/* rumus */
+const F=[
+[`Dasar & Matematika`,[
+[`SUM`,`=SUM(A1:A10)`,`Menjumlahkan semua angka pada rentang.`],
+[`AVERAGE`,`=AVERAGE(A1:A10)`,`Rata-rata. Sel kosong dan teks diabaikan.`],
+[`MAX / MIN`,`=MAX(A1:A10)\n=MIN(A1:A10)`,`Nilai terbesar dan terkecil pada rentang.`],
+[`COUNT / COUNTA / COUNTBLANK`,`=COUNT(A1:A10)\n=COUNTA(A1:A10)\n=COUNTBLANK(A1:A10)`,`COUNT menghitung sel berisi angka, COUNTA sel yang tidak kosong, COUNTBLANK sel kosong.`],
+[`ROUND / ROUNDUP / ROUNDDOWN`,`=ROUND(A1,2)`,`Membulatkan ke jumlah desimal tertentu. ROUNDUP selalu ke atas, ROUNDDOWN selalu ke bawah.`],
+[`INT / MOD / ABS`,`=INT(A1)\n=MOD(A1,2)\n=ABS(A1)`,`INT membulatkan ke bawah, MOD memberi sisa bagi (0 berarti habis dibagi), ABS memberi nilai mutlak.`],
+[`POWER / SQRT`,`=POWER(2,3)\n=SQRT(A1)`,`Pemangkatan (bisa juga 2^3) dan akar kuadrat.`],
+[`SUMPRODUCT`,`=SUMPRODUCT(A1:A5,B1:B5)`,`Mengalikan pasangan sel lalu menjumlahkan hasilnya, misalnya harga dikali jumlah.`],
+[`RANDBETWEEN`,`=RANDBETWEEN(1,100)`,`Bilangan bulat acak di antara dua batas.`]]],
+[`Statistik`,[
+[`MEDIAN / MODE`,`=MEDIAN(A1:A10)\n=MODE(A1:A10)`,`Nilai tengah dan nilai yang paling sering muncul.`],
+[`LARGE / SMALL`,`=LARGE(A1:A10,2)`,`Nilai terbesar atau terkecil ke-k. Contoh: nilai tertinggi kedua.`],
+[`RANK`,`=RANK(A1,$A$1:$A$10,0)`,`Peringkat sebuah nilai. Angka 0 berarti urut menurun, 1 menaik.`],
+[`STDEV`,`=STDEV(A1:A10)`,`Simpangan baku, ukuran sebaran data.`]]],
+[`Logika`,[
+[`IF`,`=IF(A1>=75,"Lulus","Remedial")`,`Memilih hasil berdasarkan syarat benar atau salah.`],
+[`AND / OR / NOT`,`=AND(A1>=75,B1="Hadir")\n=OR(A1>90,B1>90)`,`AND benar jika semua syarat benar, OR jika salah satu benar, NOT membalik hasil.`],
+[`IFS`,`=IFS(A1>=90,"A",A1>=80,"B",TRUE,"C")`,`Banyak syarat berurutan tanpa IF bersarang. TRUE di akhir menjadi nilai lainnya.`],
+[`IFERROR`,`=IFERROR(A1/B1,0)`,`Mengganti pesan galat (#DIV/0!, #N/A, dan lainnya) dengan nilai pilihanmu.`],
+[`SWITCH`,`=SWITCH(A1,1,"Satu",2,"Dua","Lain")`,`Mencocokkan satu nilai dengan beberapa kemungkinan. Argumen terakhir menjadi nilai bawaan.`]]],
+[`Kriteria (inti kisi-kisi)`,[
+[`COUNTIF`,`=COUNTIF(B2:B30,"Lunas")`,`Menghitung sel yang memenuhi satu syarat. Teks wajib diberi tanda kutip.`],
+[`COUNTIFS`,`=COUNTIFS(B2:B40,"X-1",C2:C40,">=75")`,`Menghitung dengan dua syarat atau lebih. Setiap rentang harus berukuran sama.`],
+[`SUMIF`,`=SUMIF(A2:A50,"ATK",C2:C50)`,`Menjumlahkan C jika A memenuhi syarat. Urutan: rentang kriteria, kriteria, rentang jumlah.`],
+[`SUMIFS`,`=SUMIFS(C2:C50,A2:A50,"ATK",B2:B50,"Januari")`,`Menjumlahkan dengan banyak syarat. Pada SUMIFS rentang jumlah ditulis lebih dulu.`],
+[`AVERAGEIF / AVERAGEIFS`,`=AVERAGEIF(A2:A50,"ATK",C2:C50)`,`Rata-rata dengan satu syarat. Versi AVERAGEIFS untuk banyak syarat.`],
+[`MAXIFS / MINIFS`,`=MAXIFS(C2:C50,A2:A50,"ATK")`,`Nilai terbesar atau terkecil yang memenuhi syarat.`],
+[`Wildcard`,`=COUNTIF(A2:A50,"*buku*")\n=COUNTIF(A2:A50,"B?su")`,`Tanda * mewakili sembarang jumlah karakter, ? mewakili satu karakter. Berguna untuk kategori yang penulisannya bervariasi.`],
+[`Referensi absolut ($)`,`=SUMIF($A$2:$A$50,E2,$C$2:$C$50)`,`Tanda $ mengunci baris atau kolom agar rentang tidak bergeser saat disalin. Tekan F4 untuk berganti jenis referensi.`]]],
+[`Teks`,[
+[`LEFT / RIGHT / MID`,`=LEFT(A1,3)\n=RIGHT(A1,2)\n=MID(A1,2,4)`,`Mengambil karakter dari kiri, kanan, atau tengah teks.`],
+[`LEN`,`=LEN(A1)`,`Menghitung jumlah karakter, termasuk spasi.`],
+[`TRIM`,`=TRIM(A1)`,`Menghapus spasi di awal, akhir, dan spasi ganda di tengah teks.`],
+[`UPPER / LOWER / PROPER`,`=UPPER(A1)\n=LOWER(A1)\n=PROPER(A1)`,`Huruf kapital semua, huruf kecil semua, dan huruf awal tiap kata kapital.`],
+[`SUBSTITUTE`,`=SUBSTITUTE(A1,"Rp","")`,`Mengganti teks tertentu dengan teks lain di mana pun ia muncul.`],
+[`REPLACE`,`=REPLACE(A1,1,2,"XX")`,`Mengganti sejumlah karakter berdasarkan posisinya.`],
+[`FIND / SEARCH`,`=FIND("@",A1)\n=SEARCH("@",A1)`,`Mencari posisi teks. FIND membedakan huruf besar kecil, SEARCH tidak.`],
+[`& / CONCAT / TEXTJOIN`,`=A1&" "&B1\n=TEXTJOIN(", ",TRUE,A1:A5)`,`Menggabungkan teks. TEXTJOIN memakai pemisah dan dapat melewati sel kosong.`],
+[`TEXT`,`=TEXT(A1,"dd/mm/yyyy")`,`Mengubah angka atau tanggal menjadi teks dengan format tertentu.`],
+[`VALUE`,`=VALUE(A1)`,`Mengubah teks yang berbentuk angka menjadi angka sungguhan.`],
+[`CLEAN`,`=CLEAN(A1)`,`Menghapus karakter tak tercetak yang sering ikut saat menyalin dari web.`]]],
+[`Tanggal & Waktu`,[
+[`TODAY / NOW`,`=TODAY()\n=NOW()`,`Tanggal hari ini, dan tanggal beserta jam saat ini. Diperbarui otomatis.`],
+[`DATE / YEAR / MONTH / DAY`,`=DATE(2026,11,27)\n=YEAR(A1)`,`DATE merakit tanggal. YEAR, MONTH, dan DAY mengambil bagiannya.`],
+[`DATEDIF`,`=DATEDIF(A1,B1,"Y")`,`Selisih dua tanggal. Satuan: Y tahun, M bulan, D hari.`],
+[`WEEKDAY`,`=WEEKDAY(A1,2)`,`Nomor hari dalam seminggu. Dengan angka 2, Senin bernilai 1.`],
+[`NETWORKDAYS`,`=NETWORKDAYS(A1,B1)`,`Jumlah hari kerja di antara dua tanggal, tidak menghitung Sabtu dan Minggu.`],
+[`EDATE`,`=EDATE(A1,3)`,`Tanggal sekian bulan setelah (atau sebelum, bila negatif) tanggal awal.`]]],
+[`Lookup & Referensi`,[
+[`VLOOKUP`,`=VLOOKUP(A1,$E$2:$G$50,2,FALSE)`,`Mencari nilai di kolom pertama tabel lalu mengambil kolom ke-n. FALSE berarti cocok persis.`],
+[`XLOOKUP`,`=XLOOKUP(A1,E2:E50,G2:G50,"Tidak ada")`,`Pengganti VLOOKUP yang lebih fleksibel dan dapat mencari ke arah mana pun.`],
+[`INDEX + MATCH`,`=INDEX(G2:G50,MATCH(A1,E2:E50,0))`,`MATCH mencari posisi, INDEX mengambil isi pada posisi itu. Kombinasi yang andal untuk lookup.`],
+[`CHOOSE`,`=CHOOSE(2,"A","B","C")`,`Memilih item ke-n dari daftar pilihan.`],
+[`UNIQUE`,`=UNIQUE(A2:A50)`,`Menampilkan daftar nilai unik. Berguna untuk melihat variasi kategori (Excel 365).`],
+[`FILTER`,`=FILTER(A2:C50,B2:B50="X-1")`,`Menampilkan hanya baris yang memenuhi syarat (Excel 365).`],
+[`SORT`,`=SORT(A2:C50,3,-1)`,`Mengurutkan rentang berdasarkan kolom ke-n. -1 berarti menurun (Excel 365).`]]],
+[`Informasi`,[
+[`ISNUMBER / ISTEXT / ISBLANK`,`=ISNUMBER(A1)\n=ISTEXT(A1)\n=ISBLANK(A1)`,`Menguji jenis isi sel. ISNUMBER berguna untuk mendeteksi angka yang tersimpan sebagai teks.`],
+[`ISERROR`,`=ISERROR(A1)`,`Menguji apakah sel berisi galat. Hasilnya TRUE atau FALSE.`]]],
+[`Kombinasi untuk pembersihan data`,[
+[`Seragamkan teks`,`=TRIM(LOWER(A1))`,`Menghapus spasi berlebih sekaligus membuat huruf kecil semua.`],
+[`Teks mata uang menjadi angka`,`=VALUE(SUBSTITUTE(SUBSTITUTE(A1,"Rp",""),".",""))`,`Membuang "Rp" dan titik ribuan, lalu mengubah hasilnya menjadi angka agar bisa dijumlahkan.`],
+[`Tandai data ganda`,`=IF(COUNTIF($A$2:A2,A2)>1,"Ganda","")`,`Rentang yang membesar ke bawah menandai kemunculan kedua dan seterusnya.`],
+[`Rata-rata per kategori`,`=SUMIF(A2:A50,"ATK",C2:C50)/COUNTIF(A2:A50,"ATK")`,`Total dibagi banyak data sama dengan rata-rata kategori tersebut.`]]]
+];
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function rf(){const q=$("#rs").value.trim().toLowerCase();let n=0;
+$("#rc").innerHTML=F.map(([c,l])=>{const m=l.filter(f=>!q||(c+f[0]+f[1]+f[2]).toLowerCase().includes(q));n+=m.length;
+return m.length?`<p class="sub" style="margin-top:26px"># ${esc(c)}</p>`+m.map((f,k)=>`<div class="card fm" style="--i:${k%4}"><h4>${esc(f[0])}</h4><code class="sx">${esc(f[1])}</code><p>${esc(f[2])}</p></div>`).join(""):""}).join("")||`<p class="sub">Tidak ada rumus yang cocok.</p>`;
+$("#rn").textContent=n+" rumus"}
+$("#rs").oninput=rf;rf();
+/* karakter */
+const SP=[
+["ʕ•ᴥ•ʔ","Heading Bear",[`Kata kunci "otomatis" di soal Daftar Isi: jawabannya hampir selalu Styles Heading, bukan format manual.`,`Judul pecah jadi dua entri? Enter = paragraf baru, Shift+Enter = baris baru dalam paragraf yang sama.`,`Heading 4 tidak muncul = soal tentang Show levels di Custom Table of Contents. Bawaannya hanya 3 level.`,`Soal "paling efisien" untuk pembaruan: pilih Update entire table atau F9, bukan mengetik ulang.`]],
+["(⌐■_■)","Link Ninja",[`"Terbarui otomatis" di soal berarti Paste Special › Paste Link, bukan Paste biasa.`,`Galat saat dokumen dibuka di perangkat lain? Cari jawaban tentang file sumber yang berpindah atau tidak ikut dibawa.`,`Keep Source Formatting = tampilan Excel dipertahankan. Use Destination Styles = ikut gaya Word. Tautan tetap ada di keduanya.`,`Excel berubah saat Word tertutup: klik Yes pada pertanyaan update links saat dibuka, atau tekan F9.`]],
+["<(^_^)>","Merge Bot",[`Hafalkan urutan: Start Mail Merge, Select Recipients, Insert Merge Field, Preview Results, Finish & Merge.`,`Label F1, F2, F3 hampir pasti soal baris pertama Excel yang bukan header.`,`Satu nama tercetak berulang? Pilih jawaban yang menyebut Finish & Merge, bukan cetak langsung dari template.`,`Butuh catatan khusus tiap surat = Edit Individual Documents, lalu tambah catatan dan cetak.`]],
+["(ง •̀_•́)ง","Key Fighter",[`Perataan: L kiri, E tengah, R kanan, J Justify. Ingat urutan LERJ.`,`Pindah halaman tanpa Enter berulang = Ctrl+Enter (Page Break).`,`Blok ribuan baris Excel tanpa celah: Ctrl+Shift+Panah Bawah dari sel awal.`,`Clipboard tertimpa setelah Cut? Ctrl+Z dulu, itu langkah tercepat.`]],
+["(ಠ_ಠ)","Dedup Sensei",[`Excel menyimpan kemunculan pertama dan menghapus sisanya. Urutan data menentukan siapa yang bertahan.`,`Kolom nomor urut ikut dicentang = tidak ada yang terhapus, karena setiap baris dianggap unik.`,`"Pada tanggal yang sama" berarti centang kombinasi Nama dan Tanggal.`,`Ingin mempertahankan catatan terbaru? Urutkan tanggal terbaru ke terlama dulu, baru Remove Duplicates.`]],
+["¯\\_(ツ)_/¯","Formula Shrug",[`SUMIF: rentang kriteria, kriteria, rentang jumlah. Opsi jebakan sering menukar urutannya.`,`Teks dalam rumus wajib berkutip, misalnya "Lunas". Operator seperti ">=75" juga dikutip.`,`Dua syarat atau lebih = COUNTIFS. Satu syarat = COUNTIF.`,`Rumus disalin ke bawah dan rentang bergeser? Jawabannya tanda dolar, misalnya $A$2:$A$50.`]],
+["(づ｡◕‿‿◕｡)づ","Clean Sprite",[`Huruf tidak seragam: LOWER untuk kecil, UPPER untuk kapital, PROPER untuk huruf awal kapital.`,`SUM gagal karena "Rp" dan titik? Teknik tercepat adalah Find & Replace (Ctrl+H).`,`Variasi "Buku", "buku ", "BUKU": pakai Filter, pilih semua variasi, isi satu nilai baku. TRIM menghapus spasi berlebih.`,`Urutan bersih-bersih: cadangkan, TRIM, hapus ganda, seragamkan kategori, validasi, baru rekap.`]],
+["(⚆_⚆)","Eye Spy",[`Garis bawahi kata kunci soal: "paling efisien", "tercepat", "otomatis", "penyebab". Itu penentu jawaban.`,`Coret dua opsi yang jelas salah dulu. Peluang menebak naik dari 25% jadi 50%.`,`Waspadai opsi ekstrem seperti "hapus semua" atau "ketik ulang". Biasanya jebakan.`,`Jika ada fitur otomatis, jawaban benar jarang berupa cara manual yang melelahkan.`]],
+["( ͡° ͜ʖ ͡°)","Time Lord",[`Kerjakan soal yang yakin dulu, tandai yang ragu, kembali di akhir.`,`Jangan habiskan lebih dari 2 menit pada satu soal.`,`Soal rumus: bayangkan tabelnya dan tulis rumus di kertas coret sebelum memilih opsi.`,`Baca semua opsi sampai habis. Kadang opsi D lebih lengkap daripada opsi A.`]],
+["ᕕ( ᐛ )ᕗ","Sprint Kid",[`Soal PG kompleks: nilai tiap pernyataan sendiri-sendiri, benar atau salah.`,`Jumlah jawaban benar biasanya disebut di soal ("pilih dua"). Pakai itu untuk mengecek.`,`Pernyataan mutlak seperti "selalu" atau "tidak pernah" sering salah.`,`Tanyakan pada tiap opsi: apakah ia memutus tautan, menghapus data, atau hanya mengubah tampilan?`]]
+];
+const lay=document.createElement("div"),bub=document.createElement("div");lay.id="sp";bub.id="bb";bub.hidden=true;document.body.append(lay,bub);
+let opn=null,tw,cl2;
+function say(o,txt){clearInterval(tw);clearTimeout(cl2);opn=o;const t=txt||POOL[pi++%POOL.length];bub.hidden=false;bub.innerHTML=`<b>${o.d[1]}</b><p></p>`;
+const r=o.e.getBoundingClientRect(),bw=Math.min(290,innerWidth-24);bub.style.width=bw+"px";bub.style.left=Math.max(12,Math.min(innerWidth-bw-12,r.left))+"px";
+if(r.top>innerHeight/2){bub.style.top="auto";bub.style.bottom=(innerHeight-r.top+8)+"px"}else{bub.style.bottom="auto";bub.style.top=(r.bottom+8)+"px"}
+const p=bub.querySelector("p");let k=0;tw=setInterval(()=>{p.textContent=t.slice(0,++k);if(k>=t.length)clearInterval(tw)},18);cl2=setTimeout(hide,14000)}
+function hide(){bub.hidden=true;opn=null}
+addEventListener("click",e=>{if(!e.target.closest("#bb"))hide()});
+const POOL=SP.flatMap(d=>d[2]).sort(()=>Math.random()-.5);let pi=0;
+const S=SP.filter((_,i)=>[0,5,7].includes(i)).map((d,i)=>{const e=document.createElement("button");e.className="sp";e.textContent=d[0];e.setAttribute("aria-label","Karakter "+d[1]);e.style.animationDelay=-i*.4+"s";lay.appendChild(e);
+const o={e,d,n:0,x:Math.random()*(innerWidth-110),y:60+Math.random()*(innerHeight-120),vx:(Math.random()-.5)*22,vy:(Math.random()-.5)*22};
+e.onclick=ev=>{ev.stopPropagation();say(o)};e.style.transform=`translate(${o.x}px,${o.y}px)`;return o});
+let l2=0;
+function mv(t){requestAnimationFrame(mv);const dt=Math.min((t-l2)/1000,.1);l2=t;if(document.hidden||lay.hidden)return;
+S.forEach(o=>{if(o!==opn){const w=o.e.offsetWidth||80;o.x+=o.vx*dt;o.y+=o.vy*dt;
+if(o.x<0||o.x>innerWidth-w)o.vx*=-1;if(o.y<60||o.y>innerHeight-44)o.vy*=-1;
+o.x=Math.max(0,Math.min(innerWidth-w,o.x));o.y=Math.max(60,Math.min(innerHeight-44,o.y));
+if(Math.random()<.004){o.vx=(Math.random()-.5)*25;o.vy=(Math.random()-.5)*25}
+o.e.style.transform=`translate(${o.x}px,${o.y}px)`}})}
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)requestAnimationFrame(mv);
+$("#bt").onclick=e=>{lay.hidden=!lay.hidden;hide();const b=e.currentTarget;b.classList.toggle("on",!lay.hidden);b.setAttribute("aria-pressed",!lay.hidden)};
+
+/* matrix */
+const cv=$("#mx"),cx=cv.getContext("2d"),fs=16,ch="ｱｲｳｴｵｶｷｸｹｺｻｼｽ0123456789ABCDEFGHKXYZ<>{}[]#$%&*+=/\\|~?!@;:".split("");
+let W,H,cl,dr,sp;
+function rs(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);cx.fillStyle="#000";cx.fillRect(0,0,W,H);cl=Math.ceil(W/fs);dr=Array.from({length:cl},()=>-Math.random()*H/fs);sp=Array.from({length:cl},()=>.25+Math.random()*.6)}
+rs();addEventListener("resize",rs);
+let lt=0;
+function fr(t){requestAnimationFrame(fr);if(document.hidden||t-lt<40)return;lt=t;
+cx.fillStyle="rgba(0,0,0,.09)";cx.fillRect(0,0,W,H);cx.font=fs+"px monospace";
+for(let i=0;i<cl;i++){const r=Math.floor(dr[i]);dr[i]+=sp[i];const n=Math.floor(dr[i]);
+if(n>r&&n>=0){cx.fillStyle="#fff";cx.fillText(ch[Math.random()*ch.length|0],i*fs,n*fs)}
+if(dr[i]*fs>H&&Math.random()>.975){dr[i]=-Math.random()*20;sp[i]=.25+Math.random()*.6}}}
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)requestAnimationFrame(fr);
+</script>
+</body>
+</html>
