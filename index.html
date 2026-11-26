@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Informatika: Word &amp; Excel</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#000000">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark;--bd:#3b3b3b;--mut:#9b9b9b;--ease:cubic-bezier(.2,.8,.2,1)}
@@ -314,5 +316,6 @@ if(n>r&&n>=0){cx.fillStyle="#fff";cx.fillText(ch[Math.random()*ch.length|0],i*fs
 if(dr[i]*fs>H&&Math.random()>.975){dr[i]=-Math.random()*20;sp[i]=.25+Math.random()*.6}}}
 if(!matchMedia("(prefers-reduced-motion:reduce)").matches)requestAnimationFrame(fr);
 </script>
+<script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body>
 </html>
